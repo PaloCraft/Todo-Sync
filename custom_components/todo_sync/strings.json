@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Create a To-do Sync Group",
-        "description": "Select two or more Home Assistant to-do lists (such as Google Tasks from different accounts) to keep synchronized. Checking off a task on one list automatically marks it completed on all lists.",
+        "description": "Select two or more Home Assistant to-do lists (such as Google Tasks from different accounts) to keep synchronised. Checking off a task on one list automatically marks it completed on all lists.",
         "data": {
           "name": "Sync group name",
           "entities": "To-do lists to sync",
@@ -20,7 +20,7 @@
       }
     },
     "error": {
-      "min_two_lists": "Select at least two different to-do lists to synchronize.",
+      "min_two_lists": "Select at least two different to-do lists to synchronise.",
       "empty_name": "Please enter a name for this sync group."
     },
     "abort": {
@@ -31,7 +31,7 @@
     "step": {
       "init": {
         "title": "Configure To-do Sync Group",
-        "description": "Adjust which to-do lists are synced and how frequently synchronization runs.",
+        "description": "Adjust which to-do lists are synced and how frequently synchronisation runs.",
         "data": {
           "entities": "To-do lists to sync",
           "sync_interval": "Sync interval (seconds)",
@@ -47,7 +47,7 @@
       }
     },
     "error": {
-      "min_two_lists": "Select at least two different to-do lists to synchronize."
+      "min_two_lists": "Select at least two different to-do lists to synchronise."
     }
   },
   "entity": {
@@ -68,7 +68,7 @@
   "services": {
     "sync_now": {
       "name": "Sync now",
-      "description": "Immediately refresh and synchronize Todo Sync groups.",
+      "description": "Immediately refresh and synchronise Todo Sync groups.",
       "fields": {
         "config_entry_id": {
           "name": "Sync group entry ID",

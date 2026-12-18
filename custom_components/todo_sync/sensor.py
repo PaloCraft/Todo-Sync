@@ -46,7 +46,7 @@ class _TodoSyncBaseSensor(CoordinatorEntity[TodoSyncCoordinator], SensorEntity):
         coordinator: TodoSyncCoordinator,
         entry: ConfigEntry,
     ) -> None:
-        """Initialize the base sensor."""
+        """Initialise the base sensor."""
         super().__init__(coordinator)
         self._entry = entry
         self._attr_device_info = DeviceInfo(
@@ -70,7 +70,7 @@ class TodoSyncActiveTasksSensor(_TodoSyncBaseSensor):
         coordinator: TodoSyncCoordinator,
         entry: ConfigEntry,
     ) -> None:
-        """Initialize the active tasks count sensor."""
+        """Initialise the active tasks count sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{entry.entry_id}_synced_tasks"
 
@@ -109,7 +109,7 @@ class TodoSyncLastSyncSensor(_TodoSyncBaseSensor):
         coordinator: TodoSyncCoordinator,
         entry: ConfigEntry,
     ) -> None:
-        """Initialize the last sync timestamp sensor."""
+        """Initialise the last sync timestamp sensor."""
         super().__init__(coordinator, entry)
         self._attr_unique_id = f"{entry.entry_id}_last_sync"
 

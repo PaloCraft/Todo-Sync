@@ -112,7 +112,7 @@ def _build_schema(
 
 
 def _validate_user_input(user_input: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
-    """Validate entities list and normalize numeric fields."""
+    """Validate entities list and normalise numeric fields."""
     errors: dict[str, str] = {}
     cleaned = dict(user_input)
     entities = _dedupe_entities(list(cleaned.get(CONF_ENTITIES, [])))

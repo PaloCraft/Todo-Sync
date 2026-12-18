@@ -31,7 +31,7 @@ class EntityCapabilities:
 
 @dataclass(frozen=True)
 class TodoItemData:
-    """Normalized representation of a single todo item returned by todo.get_items."""
+    """Normalised representation of a single todo item returned by todo.get_items."""
 
     uid: str
     summary: str
@@ -69,7 +69,7 @@ class TaskSnapshot:
     description: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        """Serialize snapshot to JSON-compatible dict."""
+        """Serialise snapshot to JSON-compatible dict."""
         return {
             "summary": self.summary,
             "status": self.status,
@@ -79,7 +79,7 @@ class TaskSnapshot:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> TaskSnapshot:
-        """Deserialize snapshot from dict."""
+        """Deserialise snapshot from dict."""
         return cls(
             summary=str(data.get("summary", "")),
             status=str(data.get("status", STATUS_NEEDS_ACTION)),
@@ -97,7 +97,7 @@ class SyncRecord:
     snapshot: TaskSnapshot = field(default_factory=lambda: TaskSnapshot(summary=""))
 
     def to_dict(self) -> dict[str, Any]:
-        """Serialize record to JSON-compatible dict."""
+        """Serialise record to JSON-compatible dict."""
         return {
             "sync_id": self.sync_id,
             "uids": dict(self.uids),
@@ -106,7 +106,7 @@ class SyncRecord:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> SyncRecord:
-        """Deserialize record from dict."""
+        """Deserialise record from dict."""
         return cls(
             sync_id=str(data["sync_id"]),
             uids={str(k): str(v) for k, v in data.get("uids", {}).items()},
@@ -122,7 +122,7 @@ class SyncState:
     last_sync: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        """Serialize full sync state."""
+        """Serialise full sync state."""
         return {
             "records": {
                 sid: rec.to_dict() for sid, rec in self.records.items()
@@ -132,7 +132,7 @@ class SyncState:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any] | None) -> SyncState:
-        """Deserialize full sync state."""
+        """Deserialise full sync state."""
         if not data:
             return cls()
         raw_records = data.get("records", {})
@@ -145,7 +145,7 @@ class SyncState:
 
 @dataclass
 class SyncOptions:
-    """Behavior configuration for a sync group."""
+    """Behaviour configuration for a sync group."""
 
     sync_deletions: bool = True
     sync_due_date: bool = True
@@ -215,12 +215,12 @@ class TodoBackend(Protocol):
 
 
 def _normalize_summary(summary: str) -> str:
-    """Case-insensitive normalized summary for initial/fallback matching."""
+    """Case-insensitive normalised summary for initial/fallback matching."""
     return " ".join(summary.strip().lower().split())
 
 
 def _normalize_due(due: str | None, *, date_only: bool = False) -> str | None:
-    """Normalize a due date/datetime string for comparison."""
+    """Normalise a due date/datetime string for comparison."""
     if not due:
         return None
     val = due.strip()
@@ -268,7 +268,7 @@ def _desc_matches(
 
 
 class TodoSyncEngine:
-    """Coordinates N-way synchronization across multiple todo entities."""
+    """Coordinates N-way synchronisation across multiple todo entities."""
 
     def __init__(
         self,
@@ -277,7 +277,7 @@ class TodoSyncEngine:
         state: SyncState,
         options: SyncOptions | None = None,
     ) -> None:
-        """Initialize the sync engine."""
+        """Initialise the sync engine."""
         self.backend = backend
         self.entities = list(entities)
         self.state = state
@@ -465,7 +465,7 @@ class TodoSyncEngine:
                 and item.summary != ""
             ]
 
-        # Group unmatched active items with identical normalized summaries across
+        # Group unmatched active items with identical normalised summaries across
         # different entities so initial sync (or simultaneous voice adds) pairs
         # them cleanly instead of creating duplicates.
         new_records: list[SyncRecord] = []

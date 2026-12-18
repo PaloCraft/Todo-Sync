@@ -24,7 +24,7 @@ async def async_setup_entry(
 
 
 class TodoSyncNowButton(CoordinatorEntity[TodoSyncCoordinator], ButtonEntity):
-    """Button to immediately refresh and synchronize all lists in the group."""
+    """Button to immediately refresh and synchronise all lists in the group."""
 
     _attr_has_entity_name = True
     _attr_translation_key = "sync_now"
@@ -35,7 +35,7 @@ class TodoSyncNowButton(CoordinatorEntity[TodoSyncCoordinator], ButtonEntity):
         coordinator: TodoSyncCoordinator,
         entry: ConfigEntry,
     ) -> None:
-        """Initialize the Sync Now button."""
+        """Initialise the Sync Now button."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_sync_now"
         self._attr_device_info = DeviceInfo(

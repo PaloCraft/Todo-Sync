@@ -77,7 +77,7 @@ class HATodoBackend(TodoBackend):
     """Home Assistant service-based implementation of TodoBackend."""
 
     def __init__(self, hass: HomeAssistant) -> None:
-        """Initialize the HA backend."""
+        """Initialise the HA backend."""
         self.hass = hass
         self._mutated = False
 
@@ -289,7 +289,7 @@ class TodoSyncCoordinator(DataUpdateCoordinator[SyncCoordinatorData]):
     """Manages scheduled, reactive, and manual sync cycles for one Sync Group."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
-        """Initialize the coordinator."""
+        """Initialise the coordinator."""
         self.entry = entry
         self.group_name: str = self._get_setting(CONF_NAME, DEFAULT_NAME)
         self.entities: list[str] = list(self._get_setting(CONF_ENTITIES, []))
@@ -410,7 +410,7 @@ class TodoSyncCoordinator(DataUpdateCoordinator[SyncCoordinatorData]):
         return await self._run_sync(force_refresh=self.force_refresh)
 
     async def _run_sync(self, *, force_refresh: bool) -> SyncCoordinatorData:
-        """Execute one serialized sync cycle."""
+        """Execute one serialised sync cycle."""
         async with self._sync_lock:
             if not self._state_loaded:
                 raw = await self._store.async_load()
