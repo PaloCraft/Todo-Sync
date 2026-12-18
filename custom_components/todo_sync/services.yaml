@@ -1,0 +1,10 @@
+sync_now:
+  name: Sync now
+  description: Immediately refresh and synchronize Todo Sync groups.
+  fields:
+    config_entry_id:
+      name: Sync group entry ID
+      description: Optional config entry ID of a single Todo Sync group to sync. If omitted, all Todo Sync groups are synced.
+      required: false
+      selector:
+        text:

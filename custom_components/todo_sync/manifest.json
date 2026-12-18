@@ -1,0 +1,21 @@
+{
+  "domain": "todo_sync",
+  "name": "Todo Sync",
+  "after_dependencies": [
+    "google_tasks",
+    "local_todo"
+  ],
+  "codeowners": [
+    "@PaloCraft"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "todo"
+  ],
+  "documentation": "https://github.com/PaloCraft/Todo-Sync",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/PaloCraft/Todo-Sync/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

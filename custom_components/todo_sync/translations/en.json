@@ -1,0 +1,68 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Create a To-do Sync Group",
+        "description": "Select two or more Home Assistant to-do lists (such as Google Tasks from different accounts) to keep synchronized. Checking off a task on one list automatically marks it completed on all lists.",
+        "data": {
+          "name": "Sync group name",
+          "entities": "To-do lists to sync",
+          "sync_interval": "Sync interval (seconds)",
+          "force_refresh": "Force refresh lists before syncing",
+          "sync_deletions": "Sync permanent deletions",
+          "sync_due_date": "Sync due dates",
+          "sync_description": "Sync notes / descriptions"
+        },
+        "data_description": {
+          "force_refresh": "Recommended for Google Tasks and other cloud lists so phone/voice updates pull faster than Home Assistant's default 30-minute poll.",
+          "sync_deletions": "When an uncompleted task is permanently deleted from one list, remove it from the other synced lists too. Checked-off tasks are always marked completed across all lists."
+        }
+      }
+    },
+    "error": {
+      "min_two_lists": "Select at least two different to-do lists to synchronize.",
+      "empty_name": "Please enter a name for this sync group."
+    },
+    "abort": {
+      "already_configured": "A sync group with these exact to-do lists is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure To-do Sync Group",
+        "description": "Adjust which to-do lists are synced and how frequently synchronization runs.",
+        "data": {
+          "entities": "To-do lists to sync",
+          "sync_interval": "Sync interval (seconds)",
+          "force_refresh": "Force refresh lists before syncing",
+          "sync_deletions": "Sync permanent deletions",
+          "sync_due_date": "Sync due dates",
+          "sync_description": "Sync notes / descriptions"
+        },
+        "data_description": {
+          "force_refresh": "Recommended for Google Tasks and other cloud lists so phone/voice updates pull faster than Home Assistant's default 30-minute poll.",
+          "sync_deletions": "When an uncompleted task is permanently deleted from one list, remove it from the other synced lists too. Checked-off tasks are always marked completed across all lists."
+        }
+      }
+    },
+    "error": {
+      "min_two_lists": "Select at least two different to-do lists to synchronize."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "synced_tasks": {
+        "name": "Synced tasks"
+      },
+      "last_sync": {
+        "name": "Last sync"
+      }
+    },
+    "button": {
+      "sync_now": {
+        "name": "Sync now"
+      }
+    }
+  }
+}
